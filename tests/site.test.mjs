@@ -90,6 +90,8 @@ test("the ongoing project is separate from planned work and has a PDF brief", as
   assert.ok(html.includes('id="ongoing-projects"'));
   assert.ok(html.includes('id="benue-assessment"'));
   assert.ok(html.includes("up to 500 children over 12 months"));
+  assert.ok(html.includes("transfusion-dependent beta-thalassaemia"));
+  assert.ok(html.includes("September 2026 to September 2027"));
   assert.ok(html.includes("programme target, not the number already served"));
   assert.ok(html.includes('href="/projects/scpaf-continuity-of-sickle-cell-care.pdf"'));
   assert.doesNotMatch(html, /gogreen/i);

@@ -29,8 +29,8 @@ export function OurWork() {
         <article className="scp-callout" id="continuity-of-sickle-cell-care">
           <span className="scp-pill">Ongoing · Benue and Nasarawa</span>
           <h3 className="mt-4 mb-2 text-xl font-bold text-[#1E2248]">Continuity of sickle cell care for children</h3>
-          <p>SCPAF sponsors this initiative to help children affected by displacement stay connected to sickle cell care. The programme aims to support up to 500 children over 12 months through access to prescribed medicines, preventive care, community outreach and referrals.</p>
-          <p>The 500-child figure is the programme target, not the number already served. Delivery depends on funding, clinical assessment and local service availability.</p>
+          <p>SCPAF sponsors this initiative to help children affected by displacement stay connected to care. The programme aims to support up to 500 children over 12 months with sickle cell disease or transfusion-dependent beta-thalassaemia. Planned support includes prescribed medicines for eligible children, specialist referrals for transfusion care, mobile outreach, vaccination catch-up, and newborn screening and family counselling.</p>
+          <p>The original planning window is September 2026 to September 2027. The 500-child figure is the programme target, not the number already served. Delivery depends on funding, clinical assessment and local service availability.</p>
           <div className="scp-actions"><a className="scp-btn" href="/projects/scpaf-continuity-of-sickle-cell-care.pdf" download>Download the project brief (PDF)</a><Link className="scp-text-link" to="/contact">Ask about the project →</Link></div>
         </article>
       </section>
