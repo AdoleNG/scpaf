@@ -95,6 +95,7 @@ export function Stories() {
       <section className="scp-callout"><span className="scp-pill">Interview series · In preparation</span><h2>Hear from warriors and caregivers</h2><p>We’re preparing a series of interviews with people living with sickle cell disease and the people who care for them. No interviews have been published yet.</p>
       <p>Taking part is voluntary. You choose what you want to share. We’ll discuss consent and privacy before recording or publishing anything.</p>
       <div className="scp-actions"><a className="scp-btn" href={`${foundation.mailto}?subject=Warrior%20and%20caregiver%20interviews`}>Ask about sharing your story</a></div>
+      <p>The button opens a draft in your email app. If nothing opens, email us at <a href={foundation.mailto}>{foundation.email}</a>.</p>
       <p className="scp-disclaimer">Please don’t email medical records, children’s personal details, or photographs.</p></section>
     </div>
   </>;
