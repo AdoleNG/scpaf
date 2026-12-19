@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { posts } from "../siteContent";
 
 export default function Home() {
   const [email, setEmail] = useState("");
@@ -11,8 +12,10 @@ export default function Home() {
     console.log("Subscribed:", { email, subscribed });
   };
 
+  const post = posts[0];
+
   return (
-    <main className="max-w-7xl mx-auto px-6 py-16">
+    <div className="max-w-7xl mx-auto px-6 py-16">
 
       {/* HERO IMAGE WITH LEFT OVERLAY PANEL */}
       <section className="relative w-full mb-20">
@@ -23,11 +26,11 @@ export default function Home() {
         />
 
         {/* OVERLAY PANEL */}
-        <div className="absolute top-0 left-0 h-full flex items-center">
-          <div className="bg-[#1E2248]/90 text-white p-10 rounded-xl shadow-xl max-w-md ml-10">
-            <h2 className="text-3xl font-bold flex items-center gap-3">
+        <div className="absolute inset-0 flex items-center px-4 md:px-10">
+          <div className="bg-[#1E2248]/90 text-white p-5 md:p-10 rounded-xl shadow-xl max-w-md">
+            <h1 className="text-3xl font-bold flex items-center gap-3">
               Serving with Care and Compassion
-            </h2>
+            </h1>
 
             <p className="mt-4 text-lg leading-relaxed text-gray-200">
               SCPAF is committed to empowering warriors, caregivers, and families
@@ -35,7 +38,7 @@ export default function Home() {
             </p>
 
             <Link
-              to="/Sponsors/Donate"
+              to="/sponsors/donate"
               className="inline-block mt-6 bg-[#C62828] text-white font-semibold px-6 py-3 rounded-lg shadow hover:bg-red-600 transition"
             >
               Support SCPAF
@@ -238,9 +241,25 @@ export default function Home() {
       </section>
 
       {/* ========================================== */}
-      {/* NEWSLETTER & FOOTER REPLICATION SECTION    */}
+      {/* New editorial sections, using the existing SCPAF palette. */}
+      <section className="scp-feature-cards scp-card-grid scp-last" aria-label="Stories and news">
+        <article className="scp-card">
+          <p className="scp-kicker">Voices of warriors &amp; caregivers</p>
+          <h2 className="text-2xl font-bold text-[#1E2248]">Stories, on your terms.</h2>
+          <p>Upcoming interviews will give people living with sickle cell and their caregivers room to share what they want others to know.</p>
+          <Link to="/stories" className="scp-text-link">Visit the Stories page →</Link>
+        </article>
+        <article className="scp-card">
+          <p className="scp-kicker">From the blog</p>
+          <h2 className="text-2xl font-bold text-[#1E2248]">{post.title}</h2>
+          <p>{post.summary}</p>
+          <Link to={`/blog/${post.slug}`} className="scp-text-link">Read the article →</Link>
+        </article>
+      </section>
+
+      {/* Original newsletter panel. The site-wide footer follows in MainLayout. */}
       {/* ========================================== */}
-      <footer className="rounded-2xl overflow-hidden shadow-2xl">
+      <section className="rounded-2xl overflow-hidden shadow-2xl" aria-label="SCPAF newsletter">
         
         {/* JOIN THE MOVEMENT / NEWSLETTER BLOCK */}
         <div
@@ -300,111 +319,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 3-COLUMN FOOTER PANEL */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 text-white">
-          
-          {/* Column 1: Contact & Organization Details */}
-          <div className="lg:col-span-5 bg-[#2A2E3D] p-8 md:p-10 flex flex-col justify-between text-xs md:text-sm leading-relaxed">
-            <div>
-              <h3 className="font-bold text-base md:text-lg mb-3">
-                Sickle Cell Prevention & Aids Foundation (SCPAF)
-              </h3>
-              <p className="text-gray-300 mb-2">
-                Providing support, advocacy, and educational resources to empower warriors and families affected by sickle cell disease.
-              </p>
-              <div className="space-y-1 text-gray-300">
-                <p><strong>Email:</strong> contact@stopsicklecelldisease.org</p>
-              </div>
-            </div>
+      </section>
 
-            <div className="mt-8 pt-4 border-t border-slate-600 text-[11px] text-gray-400 leading-normal">
-              <p>
-                This platform is dedicated to raising awareness, supporting individuals living with sickle cell disease, and fostering community care.
-              </p>
-              <Link to="/privacy-policy" className="underline hover:text-white mt-2 inline-block">
-                Privacy Policy & Terms
-              </Link>
-            </div>
-          </div>
-
-          {/* Column 2: Helpful Links */}
-          <div className="lg:col-span-4 bg-[#1E2248] p-8 md:p-10">
-            <h3 className="text-lg font-bold mb-4 text-white">Helpful Links</h3>
-            <ul className="space-y-3 text-sm text-gray-200">
-              <li>
-                <Link to="about/what-is-scd" className="hover:underline flex items-center gap-2">
-                  <span className="text-xs">•</span> What is Sickle Cell Disease?
-                </Link>
-              </li>
-              <li>
-                <Link to="warriors/programs" className="hover:underline flex items-center gap-2">
-                  <span className="text-xs">•</span> Programs & Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/resources" className="hover:underline flex items-center gap-2">
-                  <span className="text-xs">•</span> Resources & Toolkits
-                </Link>
-              </li>
-              <li>
-                <Link to="/sponsors/donate" className="hover:underline flex items-center gap-2">
-                  <span className="text-xs">•</span> Donate
-                </Link>
-              </li>
-              <li>
-                <Link to="/about/about-us" className="hover:underline flex items-center gap-2">
-                  <span className="text-xs">•</span> About SCPAF
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Connect With Us */}
-          <div className="lg:col-span-3 bg-[#8A1C1C] p-8 md:p-10 flex flex-col justify-start">
-            <h3 className="text-lg font-bold mb-4 text-white">Connect with us</h3>
-            <div className="flex items-center gap-4 text-2xl text-white">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="hover:opacity-80 transition"
-              >
-                📷
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="hover:opacity-80 transition"
-              >
-                📘
-              </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="X (Twitter)"
-                className="hover:opacity-80 transition"
-              >
-                𝕏
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="hover:opacity-80 transition"
-              >
-                🎥
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </footer>
-
-    </main>
+    </div>
   );
 }
