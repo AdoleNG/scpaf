@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { supabase } from "../../supabaseClient"; // Adjust this import path if your supabase client is located elsewhere
 
 export default function Volunteer() {
@@ -213,7 +212,7 @@ export default function Volunteer() {
                       onChange={handleChange}
                       required 
                       className="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-red-600 focus:outline-none bg-white" 
-                      placeholder="(902) 000-0000" 
+                      placeholder="+234 800 000 0000"
                     />
                   </div>
                   <div>

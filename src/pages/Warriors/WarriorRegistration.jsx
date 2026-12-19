@@ -154,7 +154,7 @@ export default function WarriorRegistration() {
                   required
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="e.g., (902) 000-0000"
+                  placeholder="e.g., +234 800 000 0000"
                   className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-red-600 focus:outline-none"
                 />
               </div>
