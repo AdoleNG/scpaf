@@ -54,7 +54,7 @@ test("resource links and deep-link destinations are present", async () => {
     assert.ok(html.includes(`href="#${id}"`));
     assert.ok(html.includes(`id="${id}"`));
   }
-  assert.match(html, /SCPAF articles for this audience are in preparation/);
+  assert.match(html, /Safe water and hydration with sickle cell disease/);
   assert.doesNotMatch(html, /sicklecellfoundation\.com|Sickle Cell Foundation Nigeria/i);
 });
 
@@ -68,5 +68,18 @@ test("the approved home cards sit alongside the existing brand images", async ()
   const about = await render("/about/about-us");
   for (const image of ["/images/about-hero.png", "/images/scpaf-image2.png", "/images/scpaf-meeting.png"]) {
     assert.ok(about.includes(image), image);
+  }
+});
+
+test("all six articles open directly, acknowledge their report author and cite clinical guidance", async () => {
+  const { resourceArticles } = await server.ssrLoadModule("/src/siteContent.js");
+  assert.equal(resourceArticles.length, 6);
+  assert.equal(new Set(resourceArticles.map((article) => article.slug)).size, 6);
+  for (const article of resourceArticles) {
+    const html = await render(`/warriors/resources/${article.slug}`);
+    assert.ok(html.includes(article.title), article.slug);
+    assert.ok(html.includes("Elizabeth Elachi"), article.slug);
+    assert.ok(html.includes(article.references[0][1]), article.slug);
+    assert.doesNotMatch(html, /sicklecellfoundation\.com|Sickle Cell Foundation Nigeria/i);
   }
 });

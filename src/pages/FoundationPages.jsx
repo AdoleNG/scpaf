@@ -44,7 +44,7 @@ export function ResourceLibrary() {
       <nav aria-label="Resource audiences" className="scp-resource-nav">{resourceGroups.map(({ id, label }) => <a className="scp-pill" key={id} href={`#${id}`}>{label}</a>)}</nav>
       <p className="scp-disclaimer">These materials are for general information and do not replace advice from a qualified health professional.</p>
       {resourceGroups.map(({ id, label, intro }) => {
-        const articles = resourceArticles.filter((article) => article.audience === id);
+        const articles = resourceArticles.filter((article) => article.audiences.includes(id));
         return <section key={id} className="scp-resource-group" id={id}>
           <h2>{label}</h2>
           <p className="scp-lead mt-2">{intro}</p>
@@ -61,15 +61,19 @@ export function ResourceArticle() {
   const { slug } = useParams();
   const article = resourceArticles.find((item) => item.slug === slug);
   if (!article) return <NotFound />;
-  const audience = resourceGroups.find(({ id }) => id === article.audience);
+  const audience = resourceGroups.find(({ id }) => id === article.audiences[0]);
   return <>
     <PageTitle label={audience?.label ?? "SCPAF resources"} intro={article.summary}>{article.title}</PageTitle>
     <article className="scp-shell scp-section scp-prose">
       <p className="scp-kicker"><PostDate date={article.publishedDate} /></p>
+      {article.urgent && <section className="scp-callout" aria-label="When to get urgent help"><h2>When to get urgent help</h2><p>{article.urgent}</p></section>}
       {article.sections.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
       <p className="scp-disclaimer">This article is for general information and does not replace advice from a qualified health professional.</p>
-      <Sources links={[[`Original SCPAF GlobalGiving report: ${article.source.title}`, article.source.url]]} />
-      <p><Link className="scp-text-link" to={`/warriors/resources#${article.audience}`}>← Back to resources</Link></p>
+      <p className="scp-disclaimer">
+        Adapted from the GlobalGiving report <cite>{article.source.url ? <a className="scp-text-link" href={article.source.url}>{article.source.title}</a> : article.source.title}</cite>, by {article.source.author}.
+      </p>
+      <Sources links={article.references} />
+      <p><Link className="scp-text-link" to={`/warriors/resources#${article.audiences[0]}`}>← Back to resources</Link></p>
     </article>
   </>;
 }

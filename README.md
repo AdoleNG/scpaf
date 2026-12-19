@@ -17,6 +17,6 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## SCPAF editorial resources
 - Keep original brand assets under `public/` and `src/assets/`. The homepage and About imagery remain in place.
-- Resource articles in `src/siteContent.js` use an approved original SCPAF GlobalGiving report as their source; the article stays on SCPAF's own site.
+- Resource articles in `src/siteContent.js` adapt the selected GlobalGiving reports and credit their original authors. The new articles live on SCPAF’s site. Add a report permalink only when verified; list the clinical references separately.
 - For seasonal or other health guidance, keep the advice distinct from the report's findings, check clinical claims before publishing, and link the original report as a source. Do not use competing provider links in audience cards.
 - Run `npm test`, `npm run lint`, and `npm run build` before publishing.
