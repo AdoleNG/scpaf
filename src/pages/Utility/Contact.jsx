@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { foundation } from "../../siteContent";
 
 export default function Contact() {
   return (
@@ -14,6 +15,12 @@ export default function Contact() {
           <p className="text-slate-600 text-lg">
             How can we help you today? Choose the option below that best describes you to find the right support and resources.
           </p>
+        </div>
+
+        <div className="scp-card-grid max-w-5xl mx-auto mb-12" aria-label="Office and contact details">
+          <section className="scp-card"><h2>Contact details</h2><ul className="scp-contact-list"><li><a href={foundation.tel}>{foundation.phone}</a></li><li><a href={foundation.whatsapp}>WhatsApp: {foundation.whatsappDisplay}</a></li><li><a href={foundation.mailto}>{foundation.email}</a></li></ul></section>
+          <section className="scp-card"><h2>Registered office</h2><address>{foundation.registered}</address></section>
+          <section className="scp-card"><h2>Field office</h2><address>{foundation.field}</address></section>
         </div>
 
         {/* 3 Pathway Cards Grid */}

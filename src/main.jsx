@@ -1,9 +1,11 @@
 // src/main.jsx
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { RouterProvider } from 'react-router-dom';
-import router from './router/AppRouter';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import routes from './router/AppRouter';
 import './index.css';
+
+const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
