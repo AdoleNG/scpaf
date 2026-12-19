@@ -1,4 +1,7 @@
 import React from "react";
+import { foundation } from "../../siteContent.js";
+
+const sponsorEmail = (area) => `${foundation.mailto}?subject=${encodeURIComponent(`SCPAF sponsorship: ${area}`)}`;
 
 export default function BecomeSponsor() {
   return (
@@ -30,7 +33,7 @@ export default function BecomeSponsor() {
               It takes someone with a very big heart to reach into their pocket and give to people they've never met. We thank you for everything you have done in the past, all that you are still doing, and all that you will continue to do.
             </p>
             <p className="text-slate-700 leading-relaxed text-base md:text-lg">
-              If you would like to become an event sponsor, please contact us at <a href="mailto:contact@stopsicklecelldisease.org" className="text-red-600 font-semibold hover:underline">contact@stopsicklecelldisease.org</a> or <a href="tel:+1 (902)7897763" className="text-red-600 font-semibold hover:underline">(902) 789-7763</a> for more information.
+              If you would like to become an event sponsor, please contact us at <a href={foundation.mailto} className="text-red-600 font-semibold hover:underline">{foundation.email}</a> or <a href={foundation.tel} className="text-red-600 font-semibold hover:underline">{foundation.phone}</a> for more information.
             </p>
           </div>
         </div>
@@ -53,7 +56,7 @@ export default function BecomeSponsor() {
                   Sponsor prescription subsidies and partner hospital programs helping patients access life-saving treatments at institutions like Federal Medical Center Keffi and General Hospital Nasarawa.
                 </p>
               </div>
-              <a href="mailto:sponsorships@scpaf.com" className="text-sm font-semibold text-red-300 hover:underline">
+              <a href={sponsorEmail("Medical support")} className="text-sm font-semibold text-red-300 hover:underline">
                 Contact to sponsor
               </a>
             </div>
@@ -69,7 +72,7 @@ export default function BecomeSponsor() {
                   Support our public awareness initiatives, school workshops, and educational radio/TV drama series designed to promote genotype testing before marriage.
                 </p>
               </div>
-              <a href="mailto:Sponsorships@scpa" className="text-sm font-semibold text-red-300 hover:underline">
+              <a href={sponsorEmail("Community outreach")} className="text-sm font-semibold text-red-300 hover:underline">
                 Contact to sponsor
               </a>
             </div>
@@ -85,7 +88,7 @@ export default function BecomeSponsor() {
                   Back our early childhood parenting education (Ages 0-8) and crisis support network initiatives that ensure no warrior fights alone.
                 </p>
               </div>
-              <a href="mailto:Victor.Ameh@primerica.com" className="text-sm font-semibold text-red-300 hover:underline">
+              <a href={sponsorEmail("Family care")} className="text-sm font-semibold text-red-300 hover:underline">
                 Contact to sponsor
               </a>
             </div>
