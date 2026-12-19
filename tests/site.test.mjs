@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -82,4 +83,16 @@ test("all six articles open directly, acknowledge their report author and cite c
     assert.ok(html.includes(article.references[0][1]), article.slug);
     assert.doesNotMatch(html, /sicklecellfoundation\.com|Sickle Cell Foundation Nigeria/i);
   }
+});
+
+test("the ongoing project is separate from planned work and has a PDF brief", async () => {
+  const html = await render("/our-work");
+  assert.ok(html.includes('id="ongoing-projects"'));
+  assert.ok(html.includes('id="benue-assessment"'));
+  assert.ok(html.includes("up to 500 children over 12 months"));
+  assert.ok(html.includes("programme target, not the number already served"));
+  assert.ok(html.includes('href="/projects/scpaf-continuity-of-sickle-cell-care.pdf"'));
+  assert.doesNotMatch(html, /gogreen/i);
+  const pdf = await readFile(new URL("../public/projects/scpaf-continuity-of-sickle-cell-care.pdf", import.meta.url));
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
 });

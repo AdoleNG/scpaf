@@ -24,6 +24,16 @@ export function OurWork() {
       <h2>When families are displaced, care can be interrupted</h2>
       <p>The International Organization for Migration has documented internal displacement in Benue and Nasarawa. Moving away from home can interrupt a child’s usual clinic visits, supply of regular medicines, and follow-up appointments. In October 2026, Benue’s Primary Health Care Board reported medicine shortages in displacement camps and called for stronger referral follow-up. In November, federal officials reported displacement in communities along the Nasarawa–Benue border.</p>
       <p>Those reports describe wider challenges, not how many children living with sickle cell disease lost access to care. We want to learn directly from families and frontline teams about what is getting in the way.</p>
+      <section id="ongoing-projects" aria-labelledby="ongoing-projects-heading">
+        <h2 id="ongoing-projects-heading">Ongoing projects</h2>
+        <article className="scp-callout" id="continuity-of-sickle-cell-care">
+          <span className="scp-pill">Ongoing · Benue and Nasarawa</span>
+          <h3 className="mt-4 mb-2 text-xl font-bold text-[#1E2248]">Continuity of sickle cell care for children</h3>
+          <p>SCPAF sponsors this initiative to help children affected by displacement stay connected to sickle cell care. The programme aims to support up to 500 children over 12 months through access to prescribed medicines, preventive care, community outreach and referrals.</p>
+          <p>The 500-child figure is the programme target, not the number already served. Delivery depends on funding, clinical assessment and local service availability.</p>
+          <div className="scp-actions"><a className="scp-btn" href="/projects/scpaf-continuity-of-sickle-cell-care.pdf" download>Download the project brief (PDF)</a><Link className="scp-text-link" to="/contact">Ask about the project →</Link></div>
+        </article>
+      </section>
       <section className="scp-callout" id="benue-assessment">
         <span className="scp-pill">Planned · January 2027</span><h2>Listening to families in Benue</h2>
         <p>HealthMedic Support Initiatives plans to lead a needs assessment, with support from SCPAF, in selected camps for internally displaced people in Benue. We plan to listen to caregivers and health workers about screening, access to medicines, travel to care, and referral follow-up.</p>
