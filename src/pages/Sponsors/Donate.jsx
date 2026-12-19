@@ -1,32 +1,8 @@
-import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
+const FUNDRAISER_URL = "https://www.globalgiving.org/fundraisers/88992/";
+
 export default function Donate() {
-  const [frequency, setFrequency] = useState("monthly"); // 'monthly' or 'onetime'
-  const [selectedAmount, setSelectedAmount] = useState("50");
-  const [isCustom, setIsCustom] = useState(false);
-  const [customAmount, setCustomAmount] = useState("");
-
-  const presetAmounts = ["25", "50", "100", "250", "500"];
-
-  const handlePresetClick = (amount) => {
-    setIsCustom(false);
-    setSelectedAmount(amount);
-  };
-
-  const handleCustomClick = () => {
-    setIsCustom(true);
-    setSelectedAmount(customAmount || "");
-  };
-
-  const handleCustomChange = (e) => {
-    const val = e.target.value;
-    setCustomAmount(val);
-    setSelectedAmount(val);
-  };
-
-  const finalAmount = isCustom ? customAmount : selectedAmount;
-
   return (
     <div className="w-full text-[#0D1B2A] pb-16">
       {/* Hero Section */}
@@ -63,120 +39,22 @@ export default function Donate() {
           </div>
         </div>
 
-        {/* Giving Frequency Selector (Monthly vs One-Time) & Amount Picker */}
-        <div className="bg-white border border-slate-200 rounded-xl shadow-md p-8 md:p-12 max-w-4xl mx-auto mb-16">
-          <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-[#0D1B2A] mb-3">Choose Your Giving Level</h3>
-            
-            {/* Frequency Toggle Buttons */}
-            <div className="inline-flex rounded-lg border border-slate-300 p-1 bg-slate-100">
-              <button
-                type="button"
-                onClick={() => setFrequency("monthly")}
-                className={`px-6 py-2 rounded-md font-semibold text-sm transition ${
-                  frequency === "monthly" 
-                    ? "bg-red-600 text-white shadow" 
-                    : "text-slate-700 hover:text-black"
-                }`}
-              >
-                Monthly Giving
-              </button>
-              <button
-                type="button"
-                onClick={() => setFrequency("onetime")}
-                className={`px-6 py-2 rounded-md font-semibold text-sm transition ${
-                  frequency === "onetime" 
-                    ? "bg-red-600 text-white shadow" 
-                    : "text-slate-700 hover:text-black"
-                }`}
-              >
-                One-Time Giving
-              </button>
-            </div>
-          </div>
+        <section className="bg-white border border-slate-200 rounded-xl shadow-md p-8 md:p-12 max-w-4xl mx-auto mb-16 text-center" aria-labelledby="online-giving">
+          <h3 id="online-giving" className="text-2xl font-bold text-[#0D1B2A] mb-3">
+            Give online
+          </h3>
+          <p className="text-slate-700 mb-6">
+            Continue to GlobalGiving to view our current fundraiser and choose your donation.
+          </p>
+          <a
+            href={FUNDRAISER_URL}
+            className="inline-block bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-4 rounded-lg shadow transition text-lg"
+          >
+            Donate on GlobalGiving
+          </a>
+        </section>
 
-          {/* Amount Selection */}
-          <div className="mb-8">
-            <label className="block text-sm font-medium text-slate-700 mb-3 text-center">
-              Select {frequency === "monthly" ? "Monthly" : "One-Time"} Donation Amount ($)
-            </label>
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-3 max-w-3xl mx-auto">
-              {presetAmounts.map((amount) => (
-                <button
-                  key={amount}
-                  type="button"
-                  onClick={() => handlePresetClick(amount)}
-                  className={`py-3 rounded-lg font-bold border transition text-lg ${
-                    !isCustom && selectedAmount === amount
-                      ? "border-red-600 bg-red-50 text-red-600"
-                      : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"
-                  }`}
-                >
-                  ${amount}
-                </button>
-              ))}
-              
-              {/* Custom Amount Button */}
-              <button
-                type="button"
-                onClick={handleCustomClick}
-                className={`py-3 rounded-lg font-bold border transition text-sm md:text-base ${
-                  isCustom
-                    ? "border-red-600 bg-red-50 text-red-600"
-                    : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"
-                }`}
-              >
-                Custom
-              </button>
-            </div>
-
-            {/* Custom Amount Input Field (Shows when Custom is selected) */}
-            {isCustom && (
-              <div className="mt-4 max-w-xs mx-auto">
-                <div className="relative rounded-md shadow-sm">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 font-bold">
-                    $
-                  </div>
-                  <input
-                    type="number"
-                    min="1"
-                    placeholder="Enter amount"
-                    value={customAmount}
-                    onChange={handleCustomChange}
-                    className="block w-full pl-8 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-red-500 focus:border-red-500 text-lg font-semibold"
-                  />
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="max-w-2xl mx-auto text-center">
-            <button 
-              type="button" 
-              onClick={() => alert(`Thank you for choosing a ${frequency} gift of $${finalAmount || 0}! Payment gateway integration goes here.`)}
-              className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-lg shadow transition text-lg"
-            >
-              Donate ${finalAmount || "0"} {frequency === "monthly" ? "Monthly" : ""} Now
-            </button>
-          </div>
-        </div>
-
-        {/* 3 Donation Path Cards */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
-          <div className="bg-slate-100 rounded-lg border border-slate-200 p-8 text-center flex flex-col justify-between shadow-sm">
-            <div>
-              <h4 className="font-bold text-xl text-[#0D1B2A] mb-4">Make a general donation</h4>
-              <p className="text-slate-600 text-sm mb-6">
-                Support our core operations and allow us to direct funds where they are needed most urgently.
-              </p>
-            </div>
-            <div>
-              <a href="#top" className="inline-block bg-[#20818B] hover:bg-[#18666f] text-white font-semibold px-6 py-2.5 rounded transition text-sm">
-                DONATE
-              </a>
-            </div>
-          </div>
-
+        <div className="max-w-4xl mx-auto mb-16">
           <div className="bg-slate-100 rounded-lg border border-slate-200 p-8 text-center flex flex-col justify-between shadow-sm">
             <div>
               <h4 className="font-bold text-xl text-[#0D1B2A] mb-4">Sponsor an event</h4>
@@ -186,7 +64,7 @@ export default function Donate() {
             </div>
             <div>
               <Link to="/sponsors/become-a-sponsor" className="inline-block bg-[#20818B] hover:bg-[#18666f] text-white font-semibold px-6 py-2.5 rounded transition text-sm">
-                DONATE
+                Learn about sponsorship
               </Link>
             </div>
           </div>
