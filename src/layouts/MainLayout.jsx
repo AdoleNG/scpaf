@@ -35,7 +35,7 @@ export default function MainLayout() {
           <span>© {new Date().getFullYear()} SCPAF</span>
           <div className="scp-socials">
             <a href={foundation.facebook} aria-label="SCPAF on Facebook"><FacebookIcon /><span>Facebook</span></a>
-            <span className="scp-social-disabled"><strong aria-hidden="true">in</strong> LinkedIn · coming soon</span>
+            <a href="https://www.linkedin.com/company/sickle-cell-prevention-aids-foundation" aria-label="SCPAF on LinkedIn"><strong aria-hidden="true">in</strong><span>LinkedIn</span></a>
           </div>
         </div>
       </div>
