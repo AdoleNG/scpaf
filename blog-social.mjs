@@ -10,7 +10,7 @@ export function renderArticleHead(shell, post) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug)) {
     throw new Error('Invalid blog article slug: ' + post.slug)
   }
-  const url = origin + '/blog/' + post.slug
+  const url = origin + '/blog/' + post.slug + '/'
   const metadata = {
     description: post.summary,
     'og:type': 'article',

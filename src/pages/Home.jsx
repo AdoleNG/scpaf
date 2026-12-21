@@ -253,7 +253,7 @@ export default function Home() {
           <p className="scp-kicker">From the blog</p>
           <h2 className="text-2xl font-bold text-[#1E2248]">{post.title}</h2>
           <p>{post.summary}</p>
-          <Link to={`/blog/${post.slug}`} className="scp-text-link">Read the article →</Link>
+          <Link to={`/blog/${post.slug}/`} className="scp-text-link">Read the article →</Link>
         </article>
       </section>
 

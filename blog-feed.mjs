@@ -8,7 +8,9 @@ const xml = (value) => String(value).replace(/[&<>"']/g, (char) => entities[char
 export function buildBlogFeed(articles = posts) {
   const entries = [...articles].sort((a, b) => b.date.localeCompare(a.date))
   const items = entries.map(({ slug, title, summary, date }) => {
-    const link = xml(origin + '/blog/' + encodeURIComponent(slug))
+    // Preserve the URL of the item Zapier has already seen to avoid a repost.
+    const hasLegacyUrl = slug === 'nigeria-sickle-cell-blood-care'
+    const link = xml(origin + '/blog/' + encodeURIComponent(slug) + (hasLegacyUrl ? '' : '/'))
     const pubDate = new Date(date).toUTCString()
     return [
       '    <item>',

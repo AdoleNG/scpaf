@@ -111,7 +111,7 @@ export function Blog() {
     <PageTitle label="NEWS & UPDATES" intro="Sickle cell news, practical explainers and progress from SCPAF.">The SCPAF blog</PageTitle>
     <div className="scp-shell pt-6"><a className="scp-text-link" href="/rss.xml">Subscribe via RSS</a></div>
     <div className="scp-shell scp-section scp-card-grid scp-blog-grid">{posts.map((post) =>
-      <article className="scp-card" key={post.slug}><p className="scp-kicker"><PostDate date={post.date} /></p><h2>{post.title}</h2><p>{post.summary}</p><Link className="scp-text-link" to={`/blog/${post.slug}`}>Read the article →</Link></article>)}</div>
+      <article className="scp-card" key={post.slug}><p className="scp-kicker"><PostDate date={post.date} /></p><h2>{post.title}</h2><p>{post.summary}</p><Link className="scp-text-link" to={`/blog/${post.slug}/`}>Read the article →</Link></article>)}</div>
   </>;
 }
 
