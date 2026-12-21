@@ -42,7 +42,10 @@ export function blogSocialPlugin() {
         const page = renderArticleHead(shell, post)
         const directory = join(outDir, 'blog', post.slug)
         await mkdir(directory, { recursive: true })
-        await writeFile(join(directory, 'index.html'), page)
+        await Promise.all([
+          writeFile(join(directory, 'index.html'), page),
+          writeFile(join(outDir, 'blog', post.slug + '.html'), page),
+        ])
       }))
     },
   }
