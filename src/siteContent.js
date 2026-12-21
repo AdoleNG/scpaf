@@ -18,6 +18,39 @@ export const displacementSources = [
 ];
 
 export const posts = [{
+  "slug": "hydroxyurea-access-benue-nasarawa",
+  "title": "Bringing hydroxyurea within reach for children in Benue and Nasarawa",
+  "date": "2026-12-20",
+  "summary": "SCPAF’s Hydroxyurea Access Program aims to provide free prescribed hydroxyurea to 500 children living with sickle cell disease in Benue and Nasarawa, where conflict has made care harder to reach.",
+  "sections": [
+    [
+      "Awareness is only the first step",
+      "Nigeria’s Federal Ministry of Health and Social Welfare reported that about 150,000 babies are born with sickle cell disease in Nigeria each year. Prof. Muhammad Ali Pate, the Coordinating Minister of Health and Social Welfare, noted that many children die young even though the condition can often be managed with appropriate care. Awareness matters, but so does making sure children can get the treatment they need."
+    ],
+    [
+      "Our Hydroxyurea Access Program",
+      "At the Sickle Cell Prevention & AIDS Foundation (SCPAF), we are working to improve access to hydroxyurea, a medicine used to manage sickle cell disease. Our goal is to provide it at no cost to 500 children in Benue and Nasarawa States when prescribed by their care teams. Ongoing crises and displacement have made it harder for families in these states to reach care."
+    ],
+    [
+      "Every child deserves access to care",
+      "We are encouraged by the Federal Government’s efforts to strengthen sickle cell care. Reducing the burden of the disease will take sustained work from government, healthcare providers, nonprofits, and communities. Every child living with sickle cell disease deserves access to the care they need."
+    ],
+    [
+      "Join the conversation",
+      "#SickleCellDisease #SCPAF #HydroxyureaAccess #ChildHealth #HealthEquity #Nigeria"
+    ]
+  ],
+  "sources": [
+    [
+      "Read the Federal Ministry of Health and Social Welfare’s report",
+      "https://health.gov.ng/fg-moves-to-strengthen-sickle-cell-care-through-bhcpf-savings-approves-%E2%82%A640-76bn-for-q4-2026/"
+    ],
+    [
+      "World Health Organization: sickle cell disease and treatment",
+      "https://www.who.int/news-room/fact-sheets/detail/sickle-cell-disease"
+    ]
+  ]
+}, {
   slug: "nigeria-sickle-cell-blood-care",
   title: "Nigeria takes a step toward a more reliable blood supply",
   date: "2026-12-19",

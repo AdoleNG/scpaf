@@ -31,6 +31,7 @@ const pages = [
   ["/stories", "No interviews have been published yet."],
   ["/blog", "Nigeria takes a step toward a more reliable blood supply"],
   ["/blog/nigeria-sickle-cell-blood-care", "not a dedicated sickle cell allocation"],
+  ["/blog/hydroxyurea-access-benue-nasarawa/", "500 children"],
   ["/contact", "Uwuhe Aber Mall"],
   ["/not-a-page", "That page isn’t here."],
   ["/blog/not-a-post", "That page isn’t here."],
@@ -65,7 +66,8 @@ test("the approved home cards sit alongside the existing brand images", async ()
     assert.ok(html.includes(image), image);
   }
   assert.ok(html.includes("Stories, on your terms."));
-  assert.ok(html.includes('href="/blog/nigeria-sickle-cell-blood-care/"'));
+  const { posts } = await server.ssrLoadModule("/src/siteContent.js");
+  assert.ok(html.includes(`href="/blog/${posts[0].slug}/"`));
   const about = await render("/about/about-us");
   for (const image of ["/images/about-hero.png", "/images/scpaf-image2.png", "/images/scpaf-meeting.png"]) {
     assert.ok(about.includes(image), image);
