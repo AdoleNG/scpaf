@@ -91,10 +91,10 @@ test("the ongoing project is separate from planned work and has a PDF brief", as
   const html = await render("/our-work");
   assert.ok(html.includes('id="ongoing-projects"'));
   assert.ok(html.includes('id="benue-assessment"'));
-  assert.ok(html.includes("up to 500 children over 12 months"));
-  assert.ok(html.includes("transfusion-dependent beta-thalassaemia"));
-  assert.ok(html.includes("September 2026 to September 2027"));
-  assert.ok(html.includes("programme target, not the number already served"));
+  const project = html.match(/<article[^>]*id="continuity-of-sickle-cell-care"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(project);
+  assert.ok(project.includes("Hydroxyurea Access Program (HAP)"));
+  assert.deepEqual([...project.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(match => match[1]), ["Northern Nigeria faces a catastrophic hemoglobinopathy crisis. Nigeria now accounts for \nover 1.5 million children under 15 living with sickle cell disease (SCD)—the largest national \nchildhood SCD burden worldwide—placing enormous pressure on families and health services. \nAn estimated ~150,000 babies are born with SCD in Nigeria each year, sustaining a high \npediatric caseload and urgent need for lifelong care.","Conflict, communal violence, and repeated displacement in parts of northern Nigeria (including \nBenue and neighboring states have disrupted routine health services, immunization, and \nchronic-care continuity, worsening outcomes for children with chronic blood disorders. The \nrecent Lancet Commission documents how conflict-driven service breakdowns cause most \nexcess deaths through indirect health system collapse. A field study of IDP camps in Benue \nshows that insecurity, distance, and cost double or triple access barriers for people with chronic \nconditions.","This project will provide monthly hydroxyurea and an integrated package of clinical, \npreventive, and community services for 500 children with SCD and transfusion-dependent \nbeta-thalassemia in Benue and Nasarawa for 12 months."]);
   assert.ok(html.includes('href="/projects/scpaf-continuity-of-sickle-cell-care.pdf"'));
   assert.doesNotMatch(html, /gogreen/i);
   const pdf = await readFile(new URL("../public/projects/scpaf-continuity-of-sickle-cell-care.pdf", import.meta.url));

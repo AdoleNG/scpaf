@@ -28,9 +28,10 @@ export function OurWork() {
         <h2 id="ongoing-projects-heading">Ongoing projects</h2>
         <article className="scp-callout" id="continuity-of-sickle-cell-care">
           <span className="scp-pill">Ongoing · Benue and Nasarawa</span>
-          <h3 className="mt-4 mb-2 text-xl font-bold text-[#1E2248]">Continuity of sickle cell care for children</h3>
-          <p>SCPAF sponsors this initiative to help children affected by displacement stay connected to care. The programme aims to support up to 500 children over 12 months with sickle cell disease or transfusion-dependent beta-thalassaemia. Planned support includes prescribed medicines for eligible children, specialist referrals for transfusion care, mobile outreach, vaccination catch-up, and newborn screening and family counselling.</p>
-          <p>The original planning window is September 2026 to September 2027. The 500-child figure is the programme target, not the number already served. Delivery depends on funding, clinical assessment and local service availability.</p>
+          <h3 className="mt-4 mb-2 text-xl font-bold text-[#1E2248]">Hydroxyurea Access Program (HAP)</h3>
+          <p>{"Northern Nigeria faces a catastrophic hemoglobinopathy crisis. Nigeria now accounts for \nover 1.5 million children under 15 living with sickle cell disease (SCD)—the largest national \nchildhood SCD burden worldwide—placing enormous pressure on families and health services. \nAn estimated ~150,000 babies are born with SCD in Nigeria each year, sustaining a high \npediatric caseload and urgent need for lifelong care."}</p>
+          <p>{"Conflict, communal violence, and repeated displacement in parts of northern Nigeria (including \nBenue and neighboring states have disrupted routine health services, immunization, and \nchronic-care continuity, worsening outcomes for children with chronic blood disorders. The \nrecent Lancet Commission documents how conflict-driven service breakdowns cause most \nexcess deaths through indirect health system collapse. A field study of IDP camps in Benue \nshows that insecurity, distance, and cost double or triple access barriers for people with chronic \nconditions."}</p>
+          <p>{"This project will provide monthly hydroxyurea and an integrated package of clinical, \npreventive, and community services for 500 children with SCD and transfusion-dependent \nbeta-thalassemia in Benue and Nasarawa for 12 months."}</p>
           <div className="scp-actions"><a className="scp-btn" href="/projects/scpaf-continuity-of-sickle-cell-care.pdf" download>Download the project brief (PDF)</a><Link className="scp-text-link" to="/contact">Ask about the project →</Link></div>
         </article>
       </section>
